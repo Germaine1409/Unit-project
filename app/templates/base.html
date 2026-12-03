@@ -1,48 +1,77 @@
 {% load static %}
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="GameScope — thoughtful game reviews and community ratings.">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="GameScope — thoughtful game reviews and community ratings."
+    />
     <title>{% block title %}GameScope{% endblock %}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
     {% block extra_head %}{% endblock %}
-</head>
-<body>
+  </head>
+  <body>
     <header class="site-header">
-        <nav class="nav-shell" aria-label="Main navigation">
-            <a class="brand" href="{% url 'home' %}"><span class="brand-mark">G</span><span>Game<span class="accent-text">Scope</span></span></a>
-            <div class="nav-links">
-                <a href="{% url 'home' %}">Home</a>
-                <a href="{% url 'game-search' %}">Explore games</a>
-                {% if user.is_authenticated and user.is_superuser %}<a href="{% url 'manage-reviews' %}">Manage reviews</a>{% endif %}
-                {% if user.is_authenticated %}
-                    <form method="post" action="{% url 'logout' %}" class="inline-form">{% csrf_token %}<button type="submit" class="nav-button">Log out</button></form>
-                {% else %}
-                    <a href="{% url 'signup' %}">Sign up</a>
-                    <a class="nav-cta" href="{% url 'login' %}">Sign in</a>
-                {% endif %}
-            </div>
-        </nav>
+      <nav class="nav-shell" aria-label="Main navigation">
+        <a class="brand" href="{% url 'home' %}"
+          ><span class="brand-mark">G</span
+          ><span>Game<span class="accent-text">Scope</span></span></a
+        >
+        <div class="nav-links">
+          <a href="{% url 'home' %}">Home</a>
+          <a href="{% url 'game-search' %}">Explore games</a>
+          {% if user.is_authenticated and user.is_superuser %}<a
+            href="{% url 'manage-reviews' %}"
+            >Manage reviews</a
+          >{% endif %} {% if user.is_authenticated %}
+          <form method="post" action="{% url 'logout' %}" class="inline-form">
+            {% csrf_token %}<button type="submit" class="nav-button">
+              Log out
+            </button>
+          </form>
+          {% else %}
+          <a href="{% url 'signup' %}">Sign up</a>
+          <a class="nav-cta" href="{% url 'login' %}">Sign in</a>
+          {% endif %}
+        </div>
+      </nav>
     </header>
     {% if messages %}
-        <div class="flash-stack" aria-live="polite">
-            {% for message in messages %}<div class="flash {{ message.tags }}">{{ message }}</div>{% endfor %}
-        </div>
+    <div class="flash-stack" aria-live="polite">
+      {% for message in messages %}
+      <div class="flash {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
     {% endif %}
     <main>{% block content %}{% endblock %}</main>
     <footer class="site-footer">
-        <div class="footer-shell">
-            <div><a class="brand" href="{% url 'home' %}"><span class="brand-mark">G</span><span>Game<span class="accent-text">Scope</span></span></a><p>Clear opinions. Better playtime.</p></div>
-            <div class="footer-links"><a href="{% url 'home' %}">Home</a><a href="{% url 'game-search' %}">Explore</a><a href="https://rawg.io/" rel="noreferrer">Game data providers</a></div>
+      <div class="footer-shell">
+        <div>
+          <a class="brand" href="{% url 'home' %}"
+            ><span class="brand-mark">G</span
+            ><span>Game<span class="accent-text">Scope</span></span></a
+          >
+          <p>Clear opinions. Better playtime.</p>
         </div>
-        <div class="footer-bottom">© 2026 GameScope · Community ratings are separate from editorial scores.</div>
+        <div class="footer-links">
+          <a href="{% url 'home' %}">Home</a
+          ><a href="{% url 'game-search' %}">Explore</a
+          ><a href="https://rawg.io/" rel="noreferrer">Game data providers</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 GameScope · Community ratings are separate from editorial scores.
+      </div>
     </footer>
     <script src="{% static 'js/app.js' %}"></script>
     {% block extra_scripts %}{% endblock %}
-</body>
+  </body>
 </html>
