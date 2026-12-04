@@ -23,6 +23,13 @@ class OfficialReviewForm(forms.ModelForm):
         }
 
 
+class ReviewRequestForm(forms.Form):
+    provider = forms.CharField(widget=forms.HiddenInput())
+    provider_game_id = forms.IntegerField(min_value=1, widget=forms.HiddenInput())
+    game_title = forms.CharField(max_length=255, widget=forms.HiddenInput())
+    thumbnail = forms.URLField(required=False, widget=forms.HiddenInput())
+
+
 class CommunityRatingForm(forms.ModelForm):
     class Meta:
         model = CommunityRating

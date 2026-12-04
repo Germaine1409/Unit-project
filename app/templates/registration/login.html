@@ -1,5 +1,8 @@
-{% extends 'base.html' %} {% block title %}Sign in — GameScope{% endblock %} {%
-block content %}
+{% extends 'base.html' %} 
+{% block title %}
+Sign in — GameScope
+{% endblock %} 
+{%block content %}
 <section class="auth-shell">
   <form method="post" class="panel auth-panel">
     {% csrf_token %}
@@ -20,8 +23,8 @@ block content %}
     <div class="form-field">
       <label for="id_password">Password</label>{{ form.password }}
     </div>
-    {% if next %}<input type="hidden" name="next" value="{{ next }}" />{% endif
-    %}<button type="submit" class="button primary">
+    {% if next %}<input type="hidden" name="next" value="{{ next }}" />{% endif %}
+    <button type="submit" class="button primary">
       Sign in <span>→</span>
     </button>
     <p class="auth-switch">

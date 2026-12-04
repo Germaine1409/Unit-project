@@ -24,6 +24,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
     path('search/', views.game_search, name='game-search'),
+    path('games/request-review/', views.review_request, name='review-request'),
     path('api/games/search/', views.game_search_api, name='game-search-api'),
     path('games/<int:game_id>/', views.game_detail, name='game-detail'),
     path('games/<int:game_id>/ratings/', views.submit_rating, name='submit-rating'),

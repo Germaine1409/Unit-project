@@ -13,8 +13,8 @@ from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_GET, require_POST
 
-from .forms import CommunityRatingForm, CustomGameForm, OfficialReviewForm, SignUpForm
-from .models import CommunityRating, Game, OfficialReview
+from .forms import CommunityRatingForm, CustomGameForm, OfficialReviewForm, ReviewRequestForm, SignUpForm
+from .models import CommunityRating, Game, OfficialReview, ReviewRequest
 
 
 CHEAPSHARK_BASE_URL = "https://www.cheapshark.com/api/1.0"
@@ -292,7 +292,9 @@ def _sync_game_from_selection(provider, provider_game_id, title, thumbnail=""):
     values = {
         "title": info.get("title") or info.get("gameName") or title,
         "thumbnail": info.get("thumb") or thumbnail,
-        "external_url": info.get("external", ""),
+        # Some provider responses include the key with a null value. The
+        # model stores an empty URL as "" (blank=True does not allow SQL NULL).
+        "external_url": info.get("external") or "",
         "cheapest_price": info.get("cheapestPrice") or None,
         "provider": provider,
         "provider_game_id": provider_game_id,
@@ -345,10 +347,43 @@ def game_search(request):
     return render(request, "games/search.html", {"games": games, "query": query, "error": error})
 
 
+@login_required
+def review_request(request):
+    form = ReviewRequestForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        game = _sync_game_from_selection(
+            form.cleaned_data["provider"],
+            form.cleaned_data["provider_game_id"],
+            form.cleaned_data["game_title"],
+            form.cleaned_data["thumbnail"],
+        )
+        if game is None:
+            form.add_error("provider_game_id", "Select a valid game from the search results.")
+        elif OfficialReview.objects.filter(game=game).exists():
+            form.add_error(None, "This game already has an official review.")
+        else:
+            _, created = ReviewRequest.objects.get_or_create(
+                game=game,
+                requested_by=request.user,
+                is_fulfilled=False,
+            )
+            if created:
+                messages.success(request, f"Your request for an official review of {game.title} has been sent.")
+            else:
+                messages.info(request, "You have already requested a review for this game.")
+            return redirect("game-detail", game_id=game.pk)
+    return render(request, "games/request_review.html", {"form": form})
+
+
 def _detail_context(request, game, rating_form=None):
     review = OfficialReview.objects.filter(game=game).select_related("author").first()
     aggregate = game.community_ratings.aggregate(story=Avg("story"), gameplay=Avg("gameplay"), graphics=Avg("graphics"), sound_music=Avg("sound_music"), replayability=Avg("replayability"), enjoyment=Avg("enjoyment"))
-    percentages = {key: round(value * 10) if value is not None else 0 for key, value in aggregate.items()}
+    # Rating fields are validated as 1–10, so convert their averages to a
+    # percentage and keep the CSS width safely within its expected range.
+    percentages = {
+        key: max(0, min(100, round(value * 10))) if value is not None else 0
+        for key, value in aggregate.items()
+    }
     existing_rating = CommunityRating.objects.filter(game=game, user=request.user).first() if request.user.is_authenticated else None
     provider_game_id = game.provider_game_id or game.cheapshark_id
     return {
@@ -415,6 +450,7 @@ def custom_game_create(request):
 @superuser_required
 def review_management(request):
     reviews = OfficialReview.objects.select_related("game").all()
+    review_requests = ReviewRequest.objects.filter(is_fulfilled=False).select_related("game", "requested_by")
     if request.method == "POST":
         form = OfficialReviewForm(request.POST)
         if form.is_valid():
@@ -428,11 +464,12 @@ def review_management(request):
                 review.game = game
                 review.author = request.user
                 review.save()
+                ReviewRequest.objects.filter(game=game, is_fulfilled=False).update(is_fulfilled=True)
                 messages.success(request, "Official review published.")
                 return redirect("manage-reviews")
     else:
         form = OfficialReviewForm()
-    return render(request, "manage/review_form.html", {"form": form, "reviews": reviews, "editing": False})
+    return render(request, "manage/review_form.html", {"form": form, "reviews": reviews, "review_requests": review_requests, "editing": False})
 
 
 @superuser_required
@@ -449,11 +486,12 @@ def review_edit(request, review_id):
                 review.game = game
                 review.author = request.user
                 review.save()
+                ReviewRequest.objects.filter(game=game, is_fulfilled=False).update(is_fulfilled=True)
                 messages.success(request, "Official review updated.")
                 return redirect("manage-reviews")
     else:
         form = OfficialReviewForm(instance=review, initial={"provider": review.game.provider, "provider_game_id": review.game.provider_game_id or review.game.cheapshark_id, "game_title": review.game.title, "thumbnail": review.game.thumbnail})
-    return render(request, "manage/review_form.html", {"form": form, "reviews": OfficialReview.objects.select_related("game"), "editing": True, "review": review})
+    return render(request, "manage/review_form.html", {"form": form, "reviews": OfficialReview.objects.select_related("game"), "review_requests": ReviewRequest.objects.filter(is_fulfilled=False).select_related("game", "requested_by"), "editing": True, "review": review})
 
 
 @superuser_required

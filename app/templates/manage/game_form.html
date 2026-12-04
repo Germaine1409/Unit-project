@@ -1,49 +1,82 @@
-{% extends 'base.html' %} {% block title %}Add custom game — GameScope{%
-endblock %} {% block content %}
+{% extends 'base.html' %}
+
+{% block title %}
+    Add custom game — GameScope
+{% endblock %}
+
+{% block content %}
 <section class="page-intro section-shell management-intro">
-  <p class="eyebrow">SUPERUSER WORKSPACE</p>
-  <h1>Add your own game entry.</h1>
-  <p>
-    Use this when a game is missing from CheapShark, Steam, and RAWG. Your
-    custom entry will appear in the review-management search field.
-  </p>
-</section>
-<section class="section-shell management-layout">
-  <form method="post" class="panel review-form-panel" novalidate>
-    {% csrf_token %}{% if form.non_field_errors %}
-    <div class="notice error">{{ form.non_field_errors }}</div>
-    {% endif %}
-    <div class="form-section">
-      <div class="form-section-heading">
-        <span>01</span>
-        <div>
-          <h2>Game information</h2>
-          <p>Only you can create custom catalog entries.</p>
-        </div>
-      </div>
-      {% for field in form %}
-      <div class="form-field">
-        <label for="{{ field.id_for_label }}"
-          >{{ field.label }}{% if field.name != 'title' %}
-          <span>optional</span>{% endif %}</label
-        >{{ field }}{% for error in field.errors %}<small class="field-error"
-          >{{ error }}</small
-        >{% endfor %}
-      </div>
-      {% endfor %}
-    </div>
-    <div class="form-actions">
-      <button class="button primary" type="submit">
-        Create game entry <span>→</span></button
-      ><a class="button secondary" href="{% url 'manage-reviews' %}">Cancel</a>
-    </div>
-  </form>
-  <aside class="panel managed-reviews">
-    <div class="panel-label"><span class="label-dot"></span> NEXT STEP</div>
-    <p class="muted-copy">
-      After creating the entry, return to review management and search for it by
-      title. You can then publish its official review.
+    <p class="eyebrow">SUPERUSER WORKSPACE</p>
+
+    <h1>Add your own game entry.</h1>
+
+    <p>
+        Use this when a game is missing from CheapShark, Steam, and RAWG. Your
+        custom entry will appear in the review-management search field.
     </p>
-  </aside>
+</section>
+
+<section class="section-shell management-layout">
+    <form method="post" class="panel review-form-panel" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="notice error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-section">
+            <div class="form-section-heading">
+                <span>01</span>
+
+                <div>
+                    <h2>Game information</h2>
+                    <p>Only you can create custom catalog entries.</p>
+                </div>
+            </div>
+
+            {% for field in form %}
+                <div class="form-field">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+
+                        {% if field.name != 'title' %}
+                            <span>optional</span>
+                        {% endif %}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="form-actions">
+            <button class="button primary" type="submit">
+                Create game entry
+                <span>→</span>
+            </button>
+
+            <a class="button secondary" href="{% url 'manage-reviews' %}">
+                Cancel
+            </a>
+        </div>
+    </form>
+
+    <aside class="panel managed-reviews">
+        <div class="panel-label">
+            <span class="label-dot"></span>
+            NEXT STEP
+        </div>
+
+        <p class="muted-copy">
+            After creating the entry, return to review management and search for it by
+            title. You can then publish its official review.
+        </p>
+    </aside>
 </section>
 {% endblock %}

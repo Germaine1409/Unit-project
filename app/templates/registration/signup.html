@@ -1,46 +1,77 @@
-{% extends 'base.html' %} {% block title %}Create account — GameScope{% endblock
-%} {% block content %}
+
+{% extends 'base.html' %}
+
+{% block title %}
+    Create account — GameScope
+{% endblock %}
+
+{% block content %}
 <section class="auth-shell">
-  <form method="post" class="panel auth-panel" novalidate>
-    {% csrf_token %}
-    <p class="eyebrow">JOIN THE COMMUNITY</p>
-    <h1>Create your account.</h1>
-    <p>
-      Sign up to rate games and keep your community ratings editable. Official
-      written reviews remain restricted to the site superuser.
-    </p>
-    {% if form.non_field_errors %}
-    <div class="notice error">{{ form.non_field_errors }}</div>
-    {% endif %}
-    <div class="form-field">
-      <label for="id_username">Username</label>{{ form.username }}{% for error
-      in form.username.errors %}<small class="field-error">{{ error }}</small>{%
-      endfor %}
-    </div>
-    <div class="form-field">
-      <label for="id_email">Email <span>optional</span></label
-      >{{ form.email }}{% for error in form.email.errors %}<small
-        class="field-error"
-        >{{ error }}</small
-      >{% endfor %}
-    </div>
-    <div class="form-field">
-      <label for="id_password1">Password</label>{{ form.password1 }}{% for error
-      in form.password1.errors %}<small class="field-error">{{ error }}</small
-      >{% endfor %}
-    </div>
-    <div class="form-field">
-      <label for="id_password2">Confirm password</label>{{ form.password2 }}{%
-      for error in form.password2.errors %}<small class="field-error"
-        >{{ error }}</small
-      >{% endfor %}
-    </div>
-    <button type="submit" class="button primary">
-      Create account <span>→</span>
-    </button>
-    <p class="auth-switch">
-      Already have an account? <a href="{% url 'login' %}">Sign in</a>
-    </p>
-  </form>
+    <form method="post" class="panel auth-panel" novalidate>
+        {% csrf_token %}
+
+        <p class="eyebrow">JOIN THE COMMUNITY</p>
+
+        <h1>Create your account.</h1>
+
+        <p>
+            Sign up to rate games and keep your community ratings editable. Official
+            written reviews remain restricted to the site superuser.
+        </p>
+
+        {% if form.non_field_errors %}
+            <div class="notice error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-field">
+            <label for="id_username">Username</label>
+            {{ form.username }}
+
+            {% for error in form.username.errors %}
+                <small class="field-error">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <div class="form-field">
+            <label for="id_email">
+                Email <span>optional</span>
+            </label>
+
+            {{ form.email }}
+
+            {% for error in form.email.errors %}
+                <small class="field-error">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <div class="form-field">
+            <label for="id_password1">Password</label>
+            {{ form.password1 }}
+
+            {% for error in form.password1.errors %}
+                <small class="field-error">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <div class="form-field">
+            <label for="id_password2">Confirm password</label>
+            {{ form.password2 }}
+
+            {% for error in form.password2.errors %}
+                <small class="field-error">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <button type="submit" class="button primary">
+            Create account <span>→</span>
+        </button>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="{% url 'login' %}">Sign in</a>
+        </p>
+    </form>
 </section>
 {% endblock %}

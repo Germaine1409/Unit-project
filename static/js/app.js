@@ -1,4 +1,11 @@
 (function () {
+  document.querySelectorAll("[data-rating-width]").forEach((bar) => {
+    const width = Number(bar.dataset.ratingWidth);
+    if (Number.isFinite(width)) {
+      bar.style.width = `${Math.max(0, Math.min(100, width))}%`;
+    }
+  });
+
   const widgets = document.querySelectorAll("[data-game-search-widget]");
   widgets.forEach((widget) => {
     const input = widget.querySelector("[data-game-search-input]");

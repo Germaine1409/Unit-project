@@ -50,6 +50,28 @@ class OfficialReview(models.Model):
         return f"{self.game.title}: {self.title}"
 
 
+class ReviewRequest(models.Model):
+    """A community request for an official review of a catalog game."""
+
+    game = models.ForeignKey(Game, on_delete=models.CASCADE, related_name="review_requests")
+    requested_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="review_requests")
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_fulfilled = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["created_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["game", "requested_by"],
+                condition=Q(is_fulfilled=False),
+                name="one_open_review_request_per_user_game",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.requested_by} requested a review of {self.game}"
+
+
 class CommunityRating(models.Model):
     """One editable rating per authenticated user and game."""
 

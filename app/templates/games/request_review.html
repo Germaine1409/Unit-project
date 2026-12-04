@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Request a review — GameScope
+{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+    <div class="panel auth-panel">
+        <p class="eyebrow">COMMUNITY REQUEST</p>
+        <h1>What should we review?</h1>
+        <p>Search for a game and send it to the editorial team for consideration.</p>
+
+        {% if form.non_field_errors %}
+            <div class="notice error">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="game-search-widget" data-game-search-widget>
+            <form method="post" data-search-form>
+                {% csrf_token %}
+                <label for="request-game-search">Search games</label>
+                <input
+                    id="request-game-search"
+                    type="search"
+                    placeholder="Search by title..."
+                    autocomplete="off"
+                    data-game-search-input
+                />
+                <div class="search-results" data-game-search-results role="listbox"></div>
+
+                {{ form.provider }}
+                {{ form.provider_game_id }}
+                {{ form.game_title }}
+                {{ form.thumbnail }}
+
+                {% for error in form.provider_game_id.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+
+                <div class="selected-game" data-selected-game>No game selected yet</div>
+                <button class="button primary" type="submit">Send review request</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

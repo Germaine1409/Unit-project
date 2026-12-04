@@ -1,161 +1,226 @@
-{% extends 'base.html' %} {% block title %}{{ game.title }} — GameScope{%
-endblock %} {% block content %}
+
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ game.title }} — GameScope
+{% endblock %}
+
+{% block content %}
 <section class="detail-hero section-shell">
-  <div class="detail-cover">
-    {% if game.thumbnail %}<img
-      src="{{ game.thumbnail }}"
-      alt="{{ game.title }} cover"
-    />{% else %}
-    <div class="cover-placeholder">{{ game.title|slice:":1" }}</div>
-    {% endif %}
-  </div>
-  <div class="detail-heading">
-    <p class="eyebrow">GAME PROFILE</p>
-    <h1>{{ game.title }}</h1>
-    <p class="detail-id">
-      {{ game.provider|capfirst }} game {{
-      game.provider_game_id|default:game.cheapshark_id }}
-    </p>
-    {% if game.external_url %}<a
-      class="text-link"
-      href="{{ game.external_url }}"
-      rel="noreferrer"
-      >View game details <span>↗</span></a
-    >{% elif cheapshark_details.info.external %}<a
-      class="text-link"
-      href="{{ cheapshark_details.info.external }}"
-      rel="noreferrer"
-      >View game details <span>↗</span></a
-    >{% endif %}{% if cheapshark_details.info.metacritic %}
-    <p class="detail-id">
-      Metacritic {{ cheapshark_details.info.metacritic }}/100
-    </p>
-    {% endif %}
-  </div>
-  {% if review %}
-  <div class="official-score">
-    <span>EDITOR SCORE</span
-    ><strong>{{ review.score }}<small>/10</small></strong>
-  </div>
-  {% endif %}
-</section>
-<section class="section-shell detail-layout">
-  <article class="official-review panel">
-    <div class="panel-label">
-      <span class="label-dot"></span> OFFICIAL REVIEW
+    <div class="detail-cover">
+        {% if game.thumbnail %}
+            <img src="{{ game.thumbnail }}" alt="{{ game.title }} cover" />
+        {% else %}
+            <div class="cover-placeholder">
+                {{ game.title|slice:":1" }}
+            </div>
+        {% endif %}
     </div>
+
+    <div class="detail-heading">
+        <p class="eyebrow">GAME PROFILE</p>
+
+        <h1>{{ game.title }}</h1>
+
+        <p class="detail-id">
+            {{ game.provider|capfirst }} game
+            {{ game.provider_game_id|default:game.cheapshark_id }}
+        </p>
+
+        {% if game.external_url %}
+            <a class="text-link" href="{{ game.external_url }}" rel="noreferrer">
+                View game details <span>↗</span>
+            </a>
+        {% elif cheapshark_details.info.external %}
+            <a
+                class="text-link"
+                href="{{ cheapshark_details.info.external }}"
+                rel="noreferrer"
+            >
+                View game details <span>↗</span>
+            </a>
+        {% endif %}
+
+        {% if cheapshark_details.info.metacritic %}
+            <p class="detail-id">
+                Metacritic {{ cheapshark_details.info.metacritic }}/100
+            </p>
+        {% endif %}
+    </div>
+
     {% if review %}
-    <h2>{{ review.title }}</h2>
-    <p class="review-byline">
-      By {{ review.author.username }} · Updated {{ review.updated_at|date:"M d,
-      Y" }}
-    </p>
-    <div class="review-body">{{ review.body|linebreaks }}</div>
-    <div class="pros-cons">
-      <div>
-        <h3>What works</h3>
-        <p>{{ review.pros|default:"No pros listed."|linebreaksbr }}</p>
-      </div>
-      <div>
-        <h3>Room to grow</h3>
-        <p>{{ review.cons|default:"No cons listed."|linebreaksbr }}</p>
-      </div>
-    </div>
-    {% else %}
-    <div class="empty-state compact">
-      <h3>No official review yet.</h3>
-      <p>
-        This game is in the catalog, but the editorial team has not published a
-        review.
-      </p>
-    </div>
-    {% endif %}
-  </article>
-  <aside class="community-panel panel">
-    <div class="panel-label">
-      <span class="label-dot purple"></span> COMMUNITY RATINGS
-    </div>
-    <p class="community-count">
-      {{ rating_count }} rating{{ rating_count|pluralize }} · 1–10 scale
-    </p>
-    <div class="rating-bars">
-      <div class="rating-bar">
-        <span>Story</span>
-        <div><i style="width: {{ rating_percentages.story }}%"></i></div>
-        <strong>{{ rating_averages.story|default:"—"|floatformat:1 }}</strong>
-      </div>
-      <div class="rating-bar">
-        <span>Gameplay</span>
-        <div><i style="width: {{ rating_percentages.gameplay }}%"></i></div>
-        <strong
-          >{{ rating_averages.gameplay|default:"—"|floatformat:1 }}</strong
-        >
-      </div>
-      <div class="rating-bar">
-        <span>Graphics</span>
-        <div><i style="width: {{ rating_percentages.graphics }}%"></i></div>
-        <strong
-          >{{ rating_averages.graphics|default:"—"|floatformat:1 }}</strong
-        >
-      </div>
-      <div class="rating-bar">
-        <span>Sound & music</span>
-        <div><i style="width: {{ rating_percentages.sound_music }}%"></i></div>
-        <strong
-          >{{ rating_averages.sound_music|default:"—"|floatformat:1 }}</strong
-        >
-      </div>
-      <div class="rating-bar">
-        <span>Replayability</span>
-        <div>
-          <i style="width: {{ rating_percentages.replayability }}%"></i>
+        <div class="official-score">
+            <span>EDITOR SCORE</span>
+            <strong>{{ review.score }}<small>/10</small></strong>
         </div>
-        <strong
-          >{{ rating_averages.replayability|default:"—"|floatformat:1 }}</strong
-        >
-      </div>
-      <div class="rating-bar">
-        <span>Enjoyment</span>
-        <div><i style="width: {{ rating_percentages.enjoyment }}%"></i></div>
-        <strong
-          >{{ rating_averages.enjoyment|default:"—"|floatformat:1 }}</strong
-        >
-      </div>
-    </div>
-    {% if user.is_authenticated %}
-    <form
-      class="rating-form"
-      method="post"
-      action="{% url 'submit-rating' game.pk %}"
-    >
-      {% csrf_token %}
-      <h3>
-        {% if rating_form.instance.pk %}Update your rating{% else %}Add your
-        rating{% endif %}
-      </h3>
-      <p>
-        Share your perspective — these scores never change the official review.
-      </p>
-      <div class="rating-input-grid">
-        {% for field in rating_form %}<label
-          >{{ field.label }}{{ field }}{% for error in field.errors %}<small
-            class="field-error"
-            >{{ error }}</small
-          >{% endfor %}</label
-        >{% endfor %}
-      </div>
-      <button class="button primary" type="submit">
-        Save community rating
-      </button>
-    </form>
-    {% else %}
-    <div class="signin-note">
-      <p>
-        <a href="{% url 'login' %}?next={{ request.path }}">Sign in</a> to rate
-        this game and update your ratings later.
-      </p>
-    </div>
     {% endif %}
-  </aside>
+</section>
+
+<section class="section-shell detail-layout">
+    <article class="official-review panel">
+        <div class="panel-label">
+            <span class="label-dot"></span>
+            OFFICIAL REVIEW
+        </div>
+
+        {% if review %}
+            <h2>{{ review.title }}</h2>
+
+            <p class="review-byline">
+                By {{ review.author.username }} · Updated
+                {{ review.updated_at|date:"M d, Y" }}
+            </p>
+
+            <div class="review-body">
+                {{ review.body|linebreaks }}
+            </div>
+
+            <div class="pros-cons">
+                <div>
+                    <h3>What works</h3>
+                    <p>
+                        {{ review.pros|default:"No pros listed."|linebreaksbr }}
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Room to grow</h3>
+                    <p>
+                        {{ review.cons|default:"No cons listed."|linebreaksbr }}
+                    </p>
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-state compact">
+                <h3>No official review yet.</h3>
+                <p>
+                    This game is in the catalog, but the editorial team has not
+                    published a review.
+                </p>
+            </div>
+        {% endif %}
+    </article>
+
+    <aside class="community-panel panel">
+        <div class="panel-label">
+            <span class="label-dot purple"></span>
+            COMMUNITY RATINGS
+        </div>
+
+        <p class="community-count">
+            {{ rating_count }} rating{{ rating_count|pluralize }} · 1–10 scale
+        </p>
+
+        <div class="rating-bars">
+            <div class="rating-bar">
+                <span>Story</span>
+                <div>
+                    <i data-rating-width="{{ rating_percentages.story }}"></i>
+                </div>
+                <strong>
+                    {{ rating_averages.story|default:"—"|floatformat:1 }}
+                </strong>
+            </div>
+
+            <div class="rating-bar">
+                <span>Gameplay</span>
+                <div>
+                    <i data-rating-width="{{ rating_percentages.gameplay }}"></i>
+                </div>
+                <strong>
+                    {{ rating_averages.gameplay|default:"—"|floatformat:1 }}
+                </strong>
+            </div>
+
+            <div class="rating-bar">
+                <span>Graphics</span>
+                <div>
+                    <i data-rating-width="{{ rating_percentages.graphics }}"></i>
+                </div>
+                <strong>
+                    {{ rating_averages.graphics|default:"—"|floatformat:1 }}
+                </strong>
+            </div>
+
+            <div class="rating-bar">
+                <span>Sound & music</span>
+                <div>
+                    <i data-rating-width="{{ rating_percentages.sound_music }}"></i>
+                </div>
+                <strong>
+                    {{ rating_averages.sound_music|default:"—"|floatformat:1 }}
+                </strong>
+            </div>
+
+            <div class="rating-bar">
+                <span>Replayability</span>
+                <div>
+                    <i data-rating-width="{{ rating_percentages.replayability }}"></i>
+                </div>
+                <strong>
+                    {{ rating_averages.replayability|default:"—"|floatformat:1 }}
+                </strong>
+            </div>
+
+            <div class="rating-bar">
+                <span>Enjoyment</span>
+                <div>
+                    <i data-rating-width="{{ rating_percentages.enjoyment }}"></i>
+                </div>
+                <strong>
+                    {{ rating_averages.enjoyment|default:"—"|floatformat:1 }}
+                </strong>
+            </div>
+        </div>
+
+        {% if user.is_authenticated %}
+            <form
+                class="rating-form"
+                method="post"
+                action="{% url 'submit-rating' game.pk %}"
+            >
+                {% csrf_token %}
+
+                <h3>
+                    {% if rating_form.instance.pk %}
+                        Update your rating
+                    {% else %}
+                        Add your rating
+                    {% endif %}
+                </h3>
+
+                <p>
+                    Share your perspective — these scores never change the
+                    official review.
+                </p>
+
+                <div class="rating-input-grid">
+                    {% for field in rating_form %}
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                            {{ field }}
+
+                            {% for error in field.errors %}
+                                <small class="field-error">{{ error }}</small>
+                            {% endfor %}
+                        </label>
+                    {% endfor %}
+                </div>
+
+                <button class="button primary" type="submit">
+                    Save community rating
+                </button>
+            </form>
+        {% else %}
+            <div class="signin-note">
+                <p>
+                    <a href="{% url 'login' %}?next={{ request.path }}">
+                        Sign in
+                    </a>
+                    to rate this game and update your ratings later.
+                </p>
+            </div>
+        {% endif %}
+    </aside>
 </section>
 {% endblock %}
