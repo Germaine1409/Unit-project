@@ -1087,9 +1087,6 @@ textarea:focus {
   .featured-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .featured-card:last-child {
-    display: none;
-  }
   .poster-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1101,7 +1098,7 @@ textarea:focus {
     order: -1;
   }
   .catalog-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 @media (max-width: 600px) {
@@ -1113,21 +1110,50 @@ textarea:focus {
   }
   .nav-shell {
     min-height: 64px;
+    padding: 12px 0;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 19px;
   }
   .nav-links {
-    gap: 12px;
-    font-size: 12px;
+    width: 100%;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 0 5px;
+    font-size: 13px;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
   }
-  .nav-links > a:not(.nav-cta),
-  .inline-form {
-    display: none;
+  .nav-links a,
+  .nav-links .inline-form,
+  .nav-links .nav-button {
+    flex: 0 0 auto;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 10px;
+  }
+  .nav-links .nav-cta {
+    padding: 0 14px;
   }
   .hero {
-    min-height: 600px;
-    padding: 72px 16px 50px;
+    min-height: 540px;
+    padding: 64px 16px 48px;
   }
   .hero h1 {
-    font-size: 53px;
+    font-size: clamp(42px, 12vw, 53px);
+  }
+  .hero-lede {
+    font-size: 16px;
+  }
+  .hero-search .search-form {
+    padding: 5px;
+  }
+  .hero-search .search-submit {
+    padding: 11px 13px;
   }
   .hero-meta {
     display: grid;
@@ -1143,9 +1169,6 @@ textarea:focus {
   .featured-grid,
   .catalog-grid {
     grid-template-columns: 1fr;
-  }
-  .featured-card:last-child {
-    display: block;
   }
   .cover-wrap {
     height: 280px;
@@ -1230,6 +1253,71 @@ textarea:focus {
     right: 16px;
     left: 16px;
     top: 75px;
+  }
+}
+
+/* Keep narrow screens usable without horizontal page scrolling. */
+img {
+  max-width: 100%;
+}
+
+.section-shell,
+.nav-shell,
+.footer-shell,
+.detail-layout,
+.management-layout,
+.panel,
+.featured-card,
+.catalog-card {
+  min-width: 0;
+}
+
+button,
+.button,
+.nav-links a {
+  touch-action: manipulation;
+}
+
+@media (max-width: 400px) {
+  .hero {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .hero-search .search-icon {
+    padding-left: 7px;
+  }
+  .hero-search .search-form input {
+    padding-left: 6px;
+    padding-right: 4px;
+    font-size: 14px;
+  }
+  .hero-search .search-submit {
+    padding: 10px;
+    font-size: 13px;
+  }
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .poster-grid {
+    gap: 9px;
+  }
+  .poster-card {
+    height: 190px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .rating-input-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-actions {
+    flex-direction: column;
+  }
+  .form-actions .button {
+    width: 100%;
+    text-align: center;
   }
 }
 .auth-switch {
