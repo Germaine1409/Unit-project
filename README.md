@@ -8,7 +8,7 @@
 
 COLOR PALETTE            |  DEMO
 :-------------------------:|:-------------------------:
-<img style="width: 100%;" src="Colorpalette.png" alt="Color Palette">  |  <img style="width: 100%;" src="example-here-is-a-sample.gif" alt="GameScope demo">
+<img style="width: 100%;" src="Colorpalette.png" alt="Color Palette">  |  <img style="width: 100%;" src="Demo.gif" alt="GameScope demo">
 </div>
 
 ## **KEY FEATURES**
