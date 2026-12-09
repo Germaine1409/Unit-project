@@ -1,5 +1,7 @@
-db.sqlite3
+venv/
+.venv/
 __pycache__/
 *.py[cod]
-project/
+db.sqlite3
 .env
+staticfiles/

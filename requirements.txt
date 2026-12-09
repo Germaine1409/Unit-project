@@ -1,2 +1,15 @@
-Django>=6.1,<7.0
-requests>=2.31
+asgiref==3.13.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+dj-database-url==3.1.2
+Django==6.1.4
+gunicorn==27.0.1
+h11==0.16.0
+idna==3.20
+psycopg2-binary==2.9.13
+requests==2.34.2
+sqlparse==0.6.1
+urllib3==2.8.0
+uvicorn==0.56.0
+whitenoise==6.12.0
